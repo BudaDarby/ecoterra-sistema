@@ -1,0 +1,44 @@
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+/* Gradientes para pedidos */
+.bg-gradient-red {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.bg-gradient-yellow {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.bg-gradient-blue {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.bg-gradient-purple {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.bg-gradient-green {
+  background: linear-gradient(135deg, #13f1fc 0%, #0470dc 100%);
+}
+
+.bg-gradient-gray {
+  background: linear-gradient(135deg, #52c234 0%, #061700 100%);
+}
+
+.bg-gradient-main {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-orange {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+.bg-gradient-dark {
+  background: linear-gradient(135deg, #666, #333);
+}
+
+.bg-gradient-purple {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+}

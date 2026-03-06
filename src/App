@@ -1,0 +1,41 @@
+import { useState } from 'react';
+import VistaSAC from './VistaSAC';
+import ControlInventario from './ControlInventario';
+// En tu App.js
+import SistemaPedidosSAC from './SistemaPedidosSAC';
+
+// Agregar botón:
+<button onClick={() => setVista('pedidos')}>
+  🛒 Pedidos
+</button>
+
+// En el render:
+{vista === 'pedidos' && <SistemaPedidosSAC />}
+
+
+
+export default function App() {
+  const [vista, setVista] = useState('sac'); // 'sac' o 'admin'
+  
+  return (
+    <div>
+      {/* Botones para cambiar vista */}
+      <div className="fixed top-4 right-4 z-50 flex gap-2">
+        <button 
+          onClick={() => setVista('sac')}
+          className={`px-4 py-2 rounded shadow-lg ${vista === 'sac' ? 'bg-blue-600 text-white' : 'bg-white text-gray-700'}`}
+        >
+          Vista SAC
+        </button>
+        <button 
+          onClick={() => setVista('admin')}
+          className={`px-4 py-2 rounded shadow-lg ${vista === 'admin' ? 'bg-green-600 text-white' : 'bg-white text-gray-700'}`}
+        >
+          Control Inventario
+        </button>
+      </div>
+      
+      {vista === 'sac' ? <VistaSAC /> : <ControlInventario />}
+    </div>
+  );
+}
