@@ -12,6 +12,7 @@ import {
   List,
   Clock,
   Edit2,
+  MapPin,
 } from "lucide-react";
 import "./styles.css";
 
@@ -111,6 +112,7 @@ export default function SistemaPedidosSAC() {
   const [showCrear, setShowCrear] = useState(false);
   const [showDetalle, setShowDetalle] = useState(false);
   const [showEditar, setShowEditar] = useState(false);
+  const [showEntregas, setShowEntregas] = useState(false);
   const [pedidoActual, setPedidoActual] = useState(null);
 
   useEffect(() => {
@@ -197,7 +199,27 @@ export default function SistemaPedidosSAC() {
           <h1 style={{ fontSize: "36px", fontWeight: "900", margin: 0 }}>
             🛒 Pedidos
           </h1>
-          <div style={{ display: "flex", gap: "12px" }}>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+            <button
+              onClick={() => setShowEntregas(true)}
+              className="bg-gradient-purple"
+              style={{
+                color: "white",
+                padding: "16px 24px",
+                borderRadius: "16px",
+                border: "none",
+                fontWeight: "bold",
+                fontSize: "16px",
+                cursor: "pointer",
+                boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <Truck size={20} />
+              Entregas Hoy
+            </button>
             <button
               onClick={() => setShowCrear(true)}
               className="bg-gradient-main"
@@ -462,6 +484,17 @@ export default function SistemaPedidosSAC() {
             setShowEditar(false);
             setPedidoActual(null);
             cargar();
+          }}
+        />
+      )}
+      {showEntregas && (
+        <ModalEntregasDelDia
+          pedidos={pedidos}
+          onClose={() => setShowEntregas(false)}
+          onVerDetalle={(pedido) => {
+            setPedidoActual(pedido);
+            setShowEntregas(false);
+            setShowDetalle(true);
           }}
         />
       )}
